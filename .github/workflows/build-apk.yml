@@ -30,6 +30,9 @@ jobs:
           java-version: "17"
 
       - uses: android-actions/setup-android@v3
+        with:
+          # (its default also asks for "tools", a package Google has removed)
+          packages: platform-tools
 
       # the USB video library (uvccamera/) is built from source with ndk-build: the NDK
       # of its build.gradle.kts (Gradle would fetch it too; here it is ready and logged)
